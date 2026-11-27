@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" role="img" aria-label="Hub-and-Spoke Unity Scene Isolation Architecture">
+<defs>
+  <pattern id="dotGrid" width="16" height="16" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1.2" fill="#d4d4ce"/>
+  </pattern>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#111111"/>
+  </marker>
+</defs>
+<rect width="920" height="380" fill="#fcfbf7" stroke="#111111" stroke-width="3"/>
+<rect x="1" y="42" width="918" height="337" fill="url(#dotGrid)"/>
+<rect x="0" y="0" width="920" height="42" fill="#ffffff" stroke="#111111" stroke-width="3"/>
+<rect x="16" y="9" width="64" height="24" fill="#facc15" stroke="#111111" stroke-width="2"/>
+<text x="48" y="25" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11" font-weight="900" fill="#111111">ARCH 01</text>
+<text x="94" y="25" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12" font-weight="900" fill="#111111">HUB-AND-SPOKE SCENE ISOLATION · UNITY &amp; XR WORKFLOW</text>
+<g fill="none" stroke="#111111" stroke-width="2.2" stroke-dasharray="5 4" marker-end="url(#arrow)">
+  <polyline points="185,260 226,282 268,260"/>
+  <polyline points="392,260 434,282 476,260"/>
+  <polyline points="615,260 658,282 700,260"/>
+</g>
+<polygon points="124.8,226.0 190.6,264.0 135.2,296.0 69.4,258.0" fill="#111111" fill-opacity="0.12"/>
+<g stroke="#111111" stroke-width="2" stroke-linejoin="round"><polygon points="72.8,252.0 135.2,288.0 135.2,274.0 72.8,238.0" fill="#fb7185"/><polygon points="187.2,258.0 135.2,288.0 135.2,274.0 187.2,244.0" fill="#e11d48"/><polygon points="124.8,208.0 187.2,244.0 135.2,274.0 72.8,238.0" fill="#fecdd3"/></g>
+<g stroke="#111111" stroke-width="1.6" stroke-linejoin="round"><polygon points="93.6,238.0 135.2,262.0 135.2,250.0 93.6,226.0" fill="#e4e4e7"/><polygon points="166.4,244.0 135.2,262.0 135.2,250.0 166.4,232.0" fill="#d4d4d8"/><polygon points="124.8,208.0 166.4,232.0 135.2,250.0 93.6,226.0" fill="#ffffff"/></g>
+<g stroke="#111111" stroke-width="1.5" stroke-linejoin="round"><polygon points="119.6,241.0 133.5,249.0 133.5,235.0 119.6,227.0" fill="#e11d48"/><polygon points="145.6,242.0 133.5,249.0 133.5,235.0 145.6,228.0" fill="#be123c"/><polygon points="131.7,220.0 145.6,228.0 133.5,235.0 119.6,227.0" fill="#fb7185"/></g>
+<polygon points="329.8,226.0 395.6,264.0 340.2,296.0 274.4,258.0" fill="#111111" fill-opacity="0.12"/>
+<g stroke="#111111" stroke-width="2" stroke-linejoin="round"><polygon points="277.8,252.0 340.2,288.0 340.2,276.0 277.8,240.0" fill="#c4b5fd"/><polygon points="392.2,258.0 340.2,288.0 340.2,276.0 392.2,246.0" fill="#7c3aed"/><polygon points="329.8,210.0 392.2,246.0 340.2,276.0 277.8,240.0" fill="#ddd6fe"/></g>
+<g stroke="#111111" stroke-width="2" stroke-linejoin="round"><polygon points="303.8,233.0 335.0,251.0 335.0,223.0 303.8,205.0" fill="#a78bfa"/><polygon points="366.2,233.0 335.0,251.0 335.0,223.0 366.2,205.0" fill="#6d28d9"/><polygon points="335.0,187.0 366.2,205.0 335.0,223.0 303.8,205.0" fill="#c4b5fd"/></g>
+<g stroke="#111111" stroke-width="1.4" stroke-linejoin="round"><polygon points="317.7,205.0 335.0,215.0 335.0,209.0 317.7,199.0" fill="#eab308"/><polygon points="352.3,205.0 335.0,215.0 335.0,209.0 352.3,199.0" fill="#ca8a04"/><polygon points="335.0,189.0 352.3,199.0 335.0,209.0 317.7,199.0" fill="#facc15"/></g>
+<polygon points="543.1,220.0 626.2,268.0 556.9,308.0 473.8,260.0" fill="#111111" fill-opacity="0.14"/>
+<g stroke="#111111" stroke-width="2" stroke-linejoin="round"><polygon points="477.3,254.0 556.9,300.0 556.9,284.0 477.3,238.0" fill="#60a5fa"/><polygon points="622.7,262.0 556.9,300.0 556.9,284.0 622.7,246.0" fill="#2563eb"/><polygon points="543.1,200.0 622.7,246.0 556.9,284.0 477.3,238.0" fill="#93c5fd"/></g>
+<g stroke="#111111" stroke-width="1.7" stroke-linejoin="round"><polygon points="518.8,224.0 543.1,238.0 543.1,214.0 518.8,200.0" fill="#86efac"/><polygon points="565.6,225.0 543.1,238.0 543.1,214.0 565.6,201.0" fill="#16a34a"/><polygon points="541.3,187.0 565.6,201.0 543.1,214.0 518.8,200.0" fill="#bbf7d0"/></g>
+<g stroke="#111111" stroke-width="1.7" stroke-linejoin="round"><polygon points="548.3,241.0 579.4,259.0 579.4,229.0 548.3,211.0" fill="#a78bfa"/><polygon points="602.0,246.0 579.4,259.0 579.4,229.0 602.0,216.0" fill="#7c3aed"/><polygon points="570.8,198.0 602.0,216.0 579.4,229.0 548.3,211.0" fill="#c4b5fd"/></g>
+<g stroke="#111111" stroke-width="1.7" stroke-linejoin="round"><polygon points="492.8,239.0 553.5,274.0 553.5,256.0 492.8,221.0" fill="#facc15"/><polygon points="574.2,262.0 553.5,274.0 553.5,256.0 574.2,244.0" fill="#ca8a04"/><polygon points="513.6,209.0 574.2,244.0 553.5,256.0 492.8,221.0" fill="#fef08a"/></g>
+<polygon points="764.8,226.0 830.6,264.0 775.2,296.0 709.4,258.0" fill="#111111" fill-opacity="0.12"/>
+<g stroke="#111111" stroke-width="2" stroke-linejoin="round"><polygon points="712.8,252.0 775.2,288.0 775.2,274.0 712.8,238.0" fill="#86efac"/><polygon points="827.2,258.0 775.2,288.0 775.2,274.0 827.2,244.0" fill="#16a34a"/><polygon points="764.8,208.0 827.2,244.0 775.2,274.0 712.8,238.0" fill="#bbf7d0"/></g>
+<g stroke="#111111" stroke-width="1.8" stroke-linejoin="round"><polygon points="733.6,238.0 775.2,262.0 775.2,234.0 733.6,210.0" fill="#18181b"/><polygon points="806.4,244.0 775.2,262.0 775.2,234.0 806.4,216.0" fill="#111111"/><polygon points="764.8,192.0 806.4,216.0 775.2,234.0 733.6,210.0" fill="#27272a"/></g>
+<g stroke="#111111" stroke-width="1.4" stroke-linejoin="round"><polygon points="745.8,211.0 773.5,227.0 773.5,221.0 745.8,205.0" fill="#4ade80"/><polygon points="794.2,215.0 773.5,227.0 773.5,221.0 794.2,209.0" fill="#16a34a"/><polygon points="766.5,193.0 794.2,209.0 773.5,221.0 745.8,205.0" fill="#86efac"/></g>
+<polyline points="130.0,114 130.0,186 130,202" fill="none" stroke="#111111" stroke-width="1.8"/>
+<circle cx="130" cy="202" r="4" fill="#fb7185" stroke="#111111" stroke-width="1.6"/>
+<rect x="31" y="65" width="204" height="52" fill="#111111"/>
+<rect x="28" y="62" width="204" height="52" fill="#fb7185" stroke="#111111" stroke-width="2"/>
+<text x="38" y="83" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" font-weight="900" fill="#111111">[01] SPOKE SCENE (READ-ONLY)</text>
+<text x="38" y="101" font-family="ui-monospace, SFMono-Regular, monospace" font-size="9.5" font-weight="700" fill="#111111">&lt;Teammate_Scene&gt;.unity</text>
+<polyline points="338.0,114 338.0,176 335,192" fill="none" stroke="#111111" stroke-width="1.8"/>
+<circle cx="335" cy="192" r="4" fill="#c4b5fd" stroke="#111111" stroke-width="1.6"/>
+<rect x="247" y="65" width="188" height="52" fill="#111111"/>
+<rect x="244" y="62" width="188" height="52" fill="#c4b5fd" stroke="#111111" stroke-width="2"/>
+<text x="254" y="83" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" font-weight="900" fill="#111111">[02] PREFAB EXTRACTION</text>
+<text x="254" y="101" font-family="ui-monospace, SFMono-Regular, monospace" font-size="9.5" font-weight="700" fill="#111111">Assets/_Core_Dev/Prefabs/</text>
+<polyline points="553.0,114 553.0,176 550,192" fill="none" stroke="#111111" stroke-width="1.8"/>
+<circle cx="550" cy="192" r="4" fill="#60a5fa" stroke="#111111" stroke-width="1.6"/>
+<rect x="451" y="65" width="210" height="52" fill="#111111"/>
+<rect x="448" y="62" width="210" height="52" fill="#60a5fa" stroke="#111111" stroke-width="2"/>
+<text x="458" y="83" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" font-weight="900" fill="#111111">[03] MAIN INTEGRATION HUB</text>
+<text x="458" y="101" font-family="ui-monospace, SFMono-Regular, monospace" font-size="9.5" font-weight="700" fill="#111111">&lt;Main_Integration_Scene&gt;.unity</text>
+<polyline points="783.0,114 783.0,182 770,198" fill="none" stroke="#111111" stroke-width="1.8"/>
+<circle cx="770" cy="198" r="4" fill="#86efac" stroke="#111111" stroke-width="1.6"/>
+<rect x="679" y="65" width="214" height="52" fill="#111111"/>
+<rect x="676" y="62" width="214" height="52" fill="#86efac" stroke="#111111" stroke-width="2"/>
+<text x="686" y="83" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" font-weight="900" fill="#111111">[04] PLAY MODE VERIFY-FIRST</text>
+<text x="686" y="101" font-family="ui-monospace, SFMono-Regular, monospace" font-size="9.5" font-weight="700" fill="#111111">0 Errors · 0 GC.Alloc · XR Check</text>
+<rect x="0" y="344" width="920" height="36" fill="#f5f0e8" stroke="#111111" stroke-width="2"/>
+<text x="20" y="366" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" font-weight="800" fill="#111111">RULE #1: NEVER SAVE TEAMMATE SCENES   ·   RULE #2: EXTRACT TO PREFAB   ·   RULE #3: VERIFY PLAY MODE BEFORE BUILD</text>
+</svg>
