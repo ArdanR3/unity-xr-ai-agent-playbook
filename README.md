@@ -1,6 +1,9 @@
 # Unity & XR AI Agent Workflow Playbook
 
-**Standard Operating Procedure (SOP), aturan arsitektur, dan koleksi prompt *copy-paste* untuk membangun proyek Unity & XR (VR/AR) bersama AI Coding Agent — tanpa konflik YAML `.unity` dan tanpa *frame drop*.**
+**Standard Operating Procedure (SOP), aturan arsitektur, dan koleksi prompt *copy-paste* universal untuk membangun proyek Unity (PC/Console 3D, Mobile/2D, maupun XR/VR/AR) bersama AI Coding Agent — tanpa konflik YAML `.unity` dan tanpa *frame drop*.**
+
+> [!NOTE]
+> **100% Universal untuk Semua Versi & Genre Unity:** Arsitektur inti di playbook ini (**Hub-and-Spoke Scene Isolation**, **Contract-Based State**, **5-Block Prompt Template**, dan **Verify-First Play Mode**) berlaku penuh untuk seluruh proyek Unity—mulai dari game PC/Console 3D, Mobile 2D/Casual, hingga simulasi XR/VR/AR. Target performa spesifik tinggal disesuaikan melalui tabel adaptasi di bawah.
 
 [![Unity](https://img.shields.io/badge/Unity-2022.3%20%2F%206%2B-000000?style=flat-square&logo=unity)](https://unity.com/)
 [![OpenXR](https://img.shields.io/badge/OpenXR-VR%20%2F%20AR-60a5fa?style=flat-square)](https://www.khronos.org/openxr/)
@@ -17,8 +20,20 @@ Menggunakan AI Coding Agent di proyek Unity multi-developer sering menimbulkan m
 | Masalah Klasik Tim Unity + AI | Solusi di Playbook Ini |
 | --- | --- |
 | **Konflik File Scene (`.unity` YAML)** saat dua developer atau AI menyentuh scene yang sama. | **Hub-and-Spoke Scene Isolation:** Scene rekan tim (`<Teammate_Scene>.unity`) diperlakukan *Read-Only*; fitur diekstrak menjadi **Prefab** lalu dipasang di `<Main_Integration_Scene>.unity`. |
-| **Frame Drop & Stutter di VR** akibat AI memanggil `GetComponent`, `Find`, LINQ, atau `renderer.material` di `Update()`. | **Starter Rule `.agent/rules/`:** Mengunci standar `0 bytes GC.Alloc` di *hot loop*, *caching* di `Awake()`, `MaterialPropertyBlock`, dan target `72/90 FPS` (`Single Pass Instanced`). |
+| **Frame Drop & Stutter** akibat AI memanggil `GetComponent`, `Find`, LINQ, atau `renderer.material` di `Update()`. | **Starter Rule `.agent/rules/`:** Mengunci standar `0 bytes GC.Alloc` di *hot loop*, *caching* di `Awake()`, `MaterialPropertyBlock`, dan target frame budget sesuai platform. |
 | **Perubahan Liar Tanpa Verifikasi** yang baru ketahuan rusak saat binary `.apk` sudah selesai di-build. | **Siklus Verify-First:** Wajib menghentikan *Play Mode* sebelum edit, menjalankan pengujian otomatis di *Play Mode* hingga `0` Console Errors & `0` Warnings, lalu menghapus skrip uji sementara sebelum build. |
+
+---
+
+## Project Profile Adaptation (XR vs PC/Console vs Mobile/2D)
+
+Gunakan arsitektur **Hub-and-Spoke** dan **Verify-First** secara identik di semua proyek, lalu sesuaikan parameter render & UI berikut berdasarkan target platform Anda:
+
+| Profil Proyek | Target Frame Rate | UI & Raycaster | Fokus Optimasi Utama |
+| :--- | :--- | :--- | :--- |
+| **Standalone XR / Mobile VR (Quest / Pico)** | `72–90 FPS` (`<= 11.1–13.9 ms`) | `TrackedDeviceGraphicRaycaster` (World-Space) | `Single Pass Instanced`, `0 bytes GC.Alloc` ketat di `Update()`, `Spatial Blend = 1.0f`, `SphereCastNonAlloc`. |
+| **PC / Console 3D (URP / HDRP)** | `60–120 FPS` | `GraphicRaycaster` / UI Toolkit | *Draw Call Batching* (SRP Batcher / GPU Instancing), *Occlusion Culling*, dan *Object Pooling*. |
+| **Mobile 2D / Casual** | `60 FPS` | `GraphicRaycaster` (Screen-Space) | *Sprite Atlas*, hemat *overdraw* transparan, dan hindari alokasi memori di `Update()`. |
 
 ---
 
@@ -55,7 +70,7 @@ flowchart LR
 | File | Deskripsi |
 | --- | --- |
 | **[docs/UNITY_AI_AGENT_WORKFLOW_GUIDE.md](docs/UNITY_AI_AGENT_WORKFLOW_GUIDE.md)** | Panduan lengkap SOP: filosofi *Hub-and-Spoke*, anatomi prompt 5 blok, strategi merge lintas branch, *debugging* visual VR, dan checklist rilis. |
-| **[templates/.agent/rules/xr-quality-standards.md](templates/.agent/rules/xr-quality-standards.md)** | File aturan siap *copy-paste* untuk `.agent/rules/` (`72/90 FPS`, `Single Pass Instanced`, `0 bytes GC.Alloc`, `MaterialPropertyBlock`, `Spatial Blend = 1.0f`, `SphereCastNonAlloc`). |
+| **[templates/.agent/rules/xr-quality-standards.md](templates/.agent/rules/xr-quality-standards.md)** | File aturan siap *copy-paste* untuk `.agent/rules/` (matriks adaptasi platform, `0 bytes GC.Alloc`, `MaterialPropertyBlock`, `Spatial Blend = 1.0f`, `SphereCastNonAlloc`). |
 | **[templates/prompts/01-merge-and-integration.md](templates/prompts/01-merge-and-integration.md)** | **Template A:** Merge selektif dari `<feature_branch>` dan ekstraksi Prefab tanpa menyentuh `<Teammate_Scene>.unity`. |
 | **[templates/prompts/02-spatial-ui-comfort.md](templates/prompts/02-spatial-ui-comfort.md)** | **Template B:** Perbaikan *World-Space Canvas*, `RectTransform`, dan `SphereCastNonAlloc` untuk kenyamanan VR. |
 | **[templates/prompts/03-playmode-e2e-qa.md](templates/prompts/03-playmode-e2e-qa.md)** | **Template C:** Pengujian otomatis *end-to-end* di *Play Mode* hingga `0` Errors & `0` Warnings. |

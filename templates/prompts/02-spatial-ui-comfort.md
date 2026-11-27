@@ -17,6 +17,6 @@ LANGKAH PERBAIKAN:
 1. Perbaiki RectTransform (anchor, pivot, sizeDelta, localEulerAngles = 0, localScale positif)
    agar seluruh panel/tab sejajar rapi tanpa teks terbalik atau tumpang tindih.
 2. Tambahkan Physics.SphereCastNonAlloc (QueryTriggerInteraction.Ignore) bila UI muncul di depan
-   kamera agar jaraknya terjepit aman di depan permukaan tembok/mesin.
+   kamera agar jaraknya terjepit aman di depan permukaan dinding/objek level.
 3. Apply ke Prefab terkait, uji di Play Mode hingga 0 Console Errors & 0 Warnings, lalu simpan scene.
 ```

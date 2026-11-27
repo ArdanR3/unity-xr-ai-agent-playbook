@@ -12,10 +12,16 @@
 
 ---
 
-## 2. Frame Budget & Render Pipeline
-- **Target Frame Rate:** `72 FPS` (`<= 13.9 ms/frame`) untuk Mobile VR Standalone (Quest) atau `90 FPS` (`<= 11.1 ms/frame`) untuk PCVR.
-- **XR Rendering Mode:** Wajib menggunakan **Single Pass Instanced** (hindari *Multi-Pass* dan shader non-instanced yang hanya merender di satu mata).
-- **Lighting & Shadows:** Maksimal `1` *Directional Light* dengan *realtime shadow*; seluruh lampu tambahan wajib berstatus *Baked* atau *Mixed* tanpa *realtime shadow*.
+## 2. Frame Budget, Render Pipeline & Project Profile Adaptation
+Sesuaikan parameter di bawah ini berdasarkan target platform proyek Unity Anda:
+
+| Profil Proyek | Target Frame Rate | UI & Raycaster | Fokus Optimasi Utama |
+| :--- | :--- | :--- | :--- |
+| **Standalone XR / Mobile VR (Quest / Pico)** | `72–90 FPS` (`<= 11.1–13.9 ms`) | `TrackedDeviceGraphicRaycaster` (World-Space) | `Single Pass Instanced`, `0 bytes GC.Alloc` ketat, `Spatial Blend = 1.0f`. |
+| **PC / Console 3D (URP / HDRP)** | `60–120 FPS` | `GraphicRaycaster` / UI Toolkit | *Draw Call Batching*, *Occlusion Culling*, dan *Object Pooling*. |
+| **Mobile 2D / Casual** | `60 FPS` | `GraphicRaycaster` (Screen-Space) | *Sprite Atlas*, hemat *overdraw*, dan nol alokasi memori di `Update()`. |
+
+- **Lighting & Shadows:** Untuk target Mobile/XR, batasi maksimal `1` *Directional Light* dengan *realtime shadow*; seluruh lampu tambahan wajib *Baked* atau *Mixed* tanpa *realtime shadow*.
 
 ---
 
@@ -29,7 +35,7 @@
 
 ## 4. Spatial UI, Comfort & 3D Audio
 - **World-Space Canvas:** Seluruh *World-Space Canvas* wajib memakai `TrackedDeviceGraphicRaycaster` (XR Interaction Toolkit) dengan *scale* positif dan `localEulerAngles = Vector3.zero` yang menghadap kamera secara ergonomis.
-- **Obstacle Clamping:** UI yang mengikuti pandangan atau muncul di depan pemain wajib menggunakan `Physics.SphereCastNonAlloc(..., QueryTriggerInteraction.Ignore)` agar tidak menembus tembok, meja, atau mesin 3D.
+- **Obstacle Clamping:** UI yang mengikuti pandangan atau muncul di depan pemain wajib menggunakan `Physics.SphereCastNonAlloc(..., QueryTriggerInteraction.Ignore)` agar tidak menembus dinding atau objek level.
 - **Spatial Audio:** Seluruh `AudioSource` efek dunia nyata wajib memiliki `spatialBlend = 1.0f` dengan kurva *logarithmic rolloff*.
 - **Contract-Based Reset:** Modul gameplay wajib *subscribe* ke event reset sesi di `OnEnable()` dan *unsubscribe* di `OnDisable()` agar fitur *Restart* me-reset state, audio, dan visual secara deterministik.
 

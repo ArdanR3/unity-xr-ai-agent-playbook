@@ -17,7 +17,7 @@ File `.unity` (Scene) adalah berkas YAML berukuran besar yang sangat rentan meng
 > [!IMPORTANT]
 > **Aturan Emas *Read-Only*:**
 > 1. **Dilarang Memodifikasi Scene Rekan Tim:** AI Agent **wajib** memperlakukan `<Teammate_Scene>.unity` sebagai sumber *Read-Only* (hanya baca). Segala bentuk *fix*, penyesuaian posisi, atau *wiring* dilakukan hanya pada `<Main_Integration_Scene>.unity`.
-> 2. **Ekstraksi ke Prefab:** Untuk membawa UI, objek mesin, atau sistem baru dari `<Teammate_Scene>.unity` ke scene utama, agen AI wajib membuka scene rekan tim secara aditif/baca-saja, mengekstrak objek menjadi **Prefab** di `Assets/_Core_Dev/Prefabs/`, lalu menutup scene asal tanpa menyimpan perubahan apa pun.
+> 2. **Ekstraksi ke Prefab:** Untuk membawa UI, objek interaktif, atau sistem gameplay baru dari `<Teammate_Scene>.unity` ke scene utama, agen AI wajib membuka scene rekan tim secara aditif/baca-saja, mengekstrak objek menjadi **Prefab** di `Assets/_Core_Dev/Prefabs/`, lalu menutup scene asal tanpa menyimpan perubahan apa pun.
 
 ---
 
@@ -109,10 +109,10 @@ Menarik fitur rekan tim dari `<feature_branch>` ke *branch* integrasi utama (`<i
 
 ### Cara Melaporkan Bug Visual / UX Spasial ke AI Agent
 - **Sertakan Screenshot Ganda:** Lampirkan tangkapan layar **Scene View** (menunjukkan posisi *collider*, *gizmos*, dan arah sumbu) sekaligus **Game View** (menunjukkan sudut pandang mata pemain).
-- **Jelaskan Posisi Relatif terhadap Pemain:** Sebutkan apakah objek/UI muncul terbalik `180°`, terlalu tinggi/rendah, menembus tembok/mesin, atau menghalangi jangkauan tangan/ray.
+- **Jelaskan Posisi Relatif terhadap Pemain:** Sebutkan apakah objek/UI muncul terbalik `180°`, terlalu tinggi/rendah, menembus dinding/objek level, atau menghalangi jangkauan tangan/ray.
 - **Definisikan *Progressive Signposting* yang Diinginkan:**
-  - Gunakan **Highlight Outline** (*inverted-hull shader* ramah *Single Pass Instanced*) pada objek asli alih-alih menumpuk kubus/beacon besar yang menutupi mesin.
-  - Gunakan **Auto-Docking Drop Zone** (zona trigger tipis dengan cincin hologram lantai + animasi otomatis) untuk interaksi presisi yang melelahkan pergelangan tangan (*gorilla arm*).
+  - Gunakan **Highlight Outline** (*inverted-hull shader* ramah *Single Pass Instanced*) pada objek asli alih-alih menumpuk kubus/beacon besar yang menutupi objek target.
+  - Gunakan **Auto-Docking Drop Zone** (zona trigger tipis dengan cincin hologram lantai + animasi otomatis) untuk interaksi presisi berulang (seperti memegang tuas/alat, memasang item ke slot, atau menuang cairan).
 
 ---
 
